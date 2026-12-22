@@ -2,7 +2,7 @@
 // Після розгортання gas/Code.gs як Google Apps Script Web App
 // вставте отриманий URL виду: https://script.google.com/macros/s/AKfycb.../exec
 window.EXAM_CONFIG = {
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbz83PsK6DESUt0UTB92W71U9BE9ltNZ5USyp_-QwLetdpwaRg5GlNMTM1rBuTnDjGkC/exec',
   COURSE_TITLE: 'Технології захисту інформації та безпека ПЗ',
   COURSE_SUBTITLE: 'ЧДТУ • ФІТІС • Кафедра ПЗАС • Спеціальність 121 «Інженерія програмного забезпечення»',
   TEACHER_EMAIL: 'v.oleksiuk@chdtu.edu.ua',
