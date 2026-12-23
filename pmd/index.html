@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090e1a">
+  <meta name="description" content="Екзаменаційне тестування з дисципліни «Програмування мобільних додатків» — ЧДТУ, кафедра ПЗАС">
+  <title>Іспит • Програмування мобільних додатків | ЧДТУ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <!-- SCREEN 1: REGISTRATION -->
+  <main id="screen-start" class="screen screen-center active">
+    <div class="card start-card">
+      <a href="../" class="back-link">← Усі іспити</a>
+      <div class="brand-row">
+        <div class="brand-badge">ЧДТУ • ФІТІС • ПЗАС</div>
+        <div class="brand-tag">Іспит • 2026/27</div>
+      </div>
+
+      <h1 class="start-title">Програмування мобільних додатків</h1>
+      <p class="start-subtitle">Спеціальність 121 «Інженерія програмного забезпечення»</p>
+
+      <div class="stats-grid" aria-label="Параметри тестування">
+        <div class="stat-pill">
+          <span class="stat-value">25</span>
+          <span class="stat-label">випадкових питань</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">20 хв</span>
+          <span class="stat-label">ліміт часу</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">100</span>
+          <span class="stat-label">балів (ECTS)</span>
+        </div>
+      </div>
+
+      <form id="start-form" class="start-form" novalidate>
+        <div class="field">
+          <label for="student-name">Прізвище та ім’я <span class="req">*</span></label>
+          <input
+            type="text"
+            id="student-name"
+            name="studentName"
+            placeholder="Наприклад: Коваленко Іван"
+            autocomplete="name"
+            maxlength="120"
+            required
+          >
+          <p id="name-error" class="field-error" hidden>Введіть, будь ласка, прізвище та ім’я (щонайменше 3 символи).</p>
+        </div>
+
+        <div class="field">
+          <label for="record-book">Номер залікової книжки <span class="opt">(опційно)</span></label>
+          <input
+            type="text"
+            id="record-book"
+            name="recordBook"
+            placeholder="Наприклад: ІПЗ-2214"
+            autocomplete="off"
+            maxlength="40"
+          >
+        </div>
+
+        <div class="rules-box">
+          <div class="rules-title">Умови проходження</div>
+          <ul>
+            <li>Питання охоплюють 3 рівні таксономії Блума: <strong>Знання</strong>, <strong>Розуміння</strong>, <strong>Застосування</strong>.</li>
+            <li>Можна пропускати питання та повертатися до них через панель навігації.</li>
+            <li>Після закінчення 20 хвилин тест завершується автоматично.</li>
+            <li>Правильні відповіді після завершення не відображаються; результат надсилається викладачу.</li>
+          </ul>
+        </div>
+
+        <div id="repeat-notice" class="notice-banner notice-warning" hidden>
+          У цьому браузері вже зафіксовано відправлену спробу (<span id="repeat-meta"></span>).
+        </div>
+
+        <div id="config-warning" class="notice-banner notice-info" hidden>
+          Сервер перевірки ще не підключено (<code>pmd/js/config.js → APPS_SCRIPT_URL</code>). Тест працює в режимі попереднього перегляду UI без відправки листа.
+        </div>
+
+        <button type="submit" id="btn-start" class="btn btn-primary btn-lg btn-block">
+          <span>Розпочати іспит</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: EXAM -->
+  <section id="screen-exam" class="screen exam-shell" aria-label="Екзаменаційне тестування">
+    <header class="exam-topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="progress-text">
+            <span id="current-index-label">1</span> / <span id="total-count-label">25</span>
+          </div>
+          <div class="answered-chip" id="answered-chip">0 відповідей</div>
+        </div>
+
+        <div class="timer-pill" id="timer-pill" aria-live="polite" title="Залишок часу">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="timer-display" class="mono">20:00</span>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="btn-toggle-nav" class="btn btn-ghost btn-sm mobile-only" aria-expanded="false" aria-controls="nav-panel">
+            Сітка
+          </button>
+          <button type="button" id="btn-finish-top" class="btn btn-danger-soft btn-sm">
+            Завершити
+          </button>
+        </div>
+      </div>
+      <div class="progress-bar-track" aria-hidden="true">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+    </header>
+
+    <div class="exam-layout">
+      <main class="exam-main">
+        <article class="card question-card" id="question-card">
+          <div class="question-meta">
+            <span id="bloom-badge" class="bloom-badge bloom-knowledge">Знання</span>
+            <span id="topic-badge" class="topic-badge">Тема</span>
+          </div>
+
+          <h2 id="question-text" class="question-text"></h2>
+
+          <div id="options-list" class="options-list" role="radiogroup" aria-labelledby="question-text"></div>
+
+          <div class="question-actions">
+            <button type="button" id="btn-prev" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              <span>Назад</span>
+            </button>
+
+            <button type="button" id="btn-skip" class="btn btn-ghost">
+              Пропустити
+            </button>
+
+            <button type="button" id="btn-next" class="btn btn-primary">
+              <span id="btn-next-label">Далі</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </article>
+      </main>
+
+      <aside id="nav-panel" class="card nav-panel" aria-label="Навігація по запитаннях">
+        <div class="nav-panel-head">
+          <div>
+            <div class="nav-panel-title">Навігація</div>
+            <div class="nav-panel-sub" id="nav-student-label"></div>
+          </div>
+          <button type="button" id="btn-close-nav" class="btn btn-ghost btn-sm mobile-only" aria-label="Закрити навігацію">✕</button>
+        </div>
+
+        <div id="question-grid" class="question-grid"></div>
+
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-answered"></i> Відповідь дано</span>
+          <span class="legend-item"><i class="dot dot-skipped"></i> Пропущено</span>
+          <span class="legend-item"><i class="dot dot-current"></i> Поточне</span>
+        </div>
+
+        <button type="button" id="btn-finish-side" class="btn btn-primary btn-block">
+          Завершити і надіслати
+        </button>
+      </aside>
+    </div>
+    <div id="nav-backdrop" class="nav-backdrop" hidden></div>
+  </section>
+
+  <!-- SCREEN 3: SUBMITTING -->
+  <main id="screen-submitting" class="screen screen-center">
+    <div class="card status-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 class="status-title">Перевіряємо та надсилаємо результат…</h2>
+      <p class="status-sub">Не закривайте сторінку. Оцінка обчислюється на сервері та надсилається на пошту викладача.</p>
+    </div>
+  </main>
+
+  <!-- SCREEN 4: RESULT -->
+  <main id="screen-result" class="screen screen-center">
+    <div class="card result-card">
+      <div class="result-badge" id="result-status-badge">Іспит завершено</div>
+      <h2 class="result-title" id="result-student-name">Студент</h2>
+      <p class="result-sub" id="result-record-book"></p>
+
+      <div class="score-hero" id="score-hero">
+        <div class="score-ring">
+          <span class="score-number mono" id="result-score">—</span>
+          <span class="score-max mono">/ 100</span>
+        </div>
+        <div class="ects-block">
+          <div class="ects-letter mono" id="result-ects">—</div>
+          <div class="ects-label" id="result-ects-label">Оцінювання</div>
+        </div>
+      </div>
+
+      <div class="result-metrics">
+        <div class="metric-item">
+          <span class="metric-label">Дано відповідей</span>
+          <span class="metric-value mono" id="result-answered">0 / 25</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Витрачено часу</span>
+          <span class="metric-value mono" id="result-time">00:00</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Дата здачі</span>
+          <span class="metric-value mono" id="result-date">—</span>
+        </div>
+      </div>
+
+      <div id="delivery-banner" class="notice-banner notice-success">
+        Результат успішно надіслано викладачу.
+      </div>
+
+      <div id="retry-wrap" class="retry-wrap" hidden>
+        <button type="button" id="btn-retry-submit" class="btn btn-primary btn-block">
+          Спробувати надіслати повторно
+        </button>
+      </div>
+
+      <p class="result-footnote">
+        З метою академічної доброчесності правильні відповіді не відображаються.
+      </p>
+    </div>
+  </main>
+
+  <!-- CONFIRM FINISH MODAL -->
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="card modal-card">
+      <h3 id="confirm-title" class="modal-title">Завершити іспит?</h3>
+      <p id="confirm-text" class="modal-text"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-finish" class="btn btn-secondary">Повернутися</button>
+        <button type="button" id="btn-confirm-finish" class="btn btn-primary">Так, надіслати</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="../shared/app.js"></script>
+</body>
+</html>
