@@ -3,7 +3,7 @@
 
   const CONFIG = window.EXAM_CONFIG;
   const BANK = Array.isArray(window.EXAM_QUESTIONS) ? window.EXAM_QUESTIONS : [];
-  const STORAGE_DONE_KEY = 'chdtu_tzi_exam_submitted_v1';
+  const STORAGE_DONE_KEY = 'chdtu_asd_exam_submitted_v1';
   const LETTERS = ['A', 'B', 'C', 'D'];
   const BLOOM_LABELS = {
     knowledge: { text: 'Знання', cls: 'bloom-knowledge' },
